@@ -16,7 +16,7 @@ export default function MobileMenu() {
   return (
     <Sheet>
       <SheetTrigger aria-label="Open menu">
-        <Menu color="#6D1F2E" strokeWidth={1.25} nonScalingStroke />
+        <Menu className="text-primary" strokeWidth={1.25} nonScalingStroke />
       </SheetTrigger>
       <SheetContent>
         <SheetHeader>
