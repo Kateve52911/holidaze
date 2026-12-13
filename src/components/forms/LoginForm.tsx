@@ -3,11 +3,17 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { type LoginFormData, loginSchema } from '@/schemas/login.schema';
 import { login as loginUser } from '@/services/api/auth/login';
 import { Card, CardContent } from '@/components/ui/card';
-import { Field, FieldError, FieldLabel } from '@/components/ui/field';
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { CircleAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useAuth } from '@/auth/useAuth';
 
 export default function LoginForm() {
   const {
@@ -20,6 +26,8 @@ export default function LoginForm() {
     resolver: zodResolver(loginSchema),
   });
 
+  const { login } = useAuth();
+
   const navigate = useNavigate();
 
   const onFormSubmit = async (data: LoginFormData) => {
@@ -27,6 +35,7 @@ export default function LoginForm() {
     if (!result.success) {
       setError('root', { message: result.error });
     } else {
+      login(result.data);
       await navigate({ to: '/profile' });
     }
   };
@@ -35,47 +44,50 @@ export default function LoginForm() {
     <div className="flex flex-col mx-auto w-full max-w-md">
       <Card className="bg-secondary">
         <CardContent>
-          <form id="login-user-form" onSubmit={handleSubmit(onFormSubmit)}>
-            <Controller
-              name="email"
-              control={control}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="register-email">Email</FieldLabel>
-                  <Input
-                    {...field}
-                    id="register-email"
-                    aria-invalid={fieldState.invalid}
-                    placeholder="Enter your email ending with @stud.noroff.no"
-                    type="email"
-                    autoComplete="email"
-                  />
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
-            />
-            <Controller
-              name="password"
-              control={control}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="register-password">Password</FieldLabel>
-                  <Input
-                    {...field}
-                    id="register-password"
-                    aria-invalid={fieldState.invalid}
-                    placeholder="Enter your password"
-                    type="password"
-                    autoComplete="new-password"
-                  />
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
-            />
+          <form onSubmit={handleSubmit(onFormSubmit)}>
+            <FieldGroup>
+              <Controller
+                name="email"
+                control={control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="login-email">Email</FieldLabel>
+                    <Input
+                      {...field}
+                      id="login-email"
+                      aria-invalid={fieldState.invalid}
+                      placeholder="Enter your email ending with @stud.noroff.no"
+                      type="email"
+                      autoComplete="email"
+                    />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+              <Controller
+                name="password"
+                control={control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="login-password">Password</FieldLabel>
+                    <Input
+                      {...field}
+                      id="login-password"
+                      aria-invalid={fieldState.invalid}
+                      placeholder="Enter your password"
+                      type="password"
+                      autoComplete="current-password"
+                    />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+            </FieldGroup>
+
             {errors.root?.message && (
               <p
                 role="alert"
@@ -90,12 +102,12 @@ export default function LoginForm() {
               disabled={isSubmitting}
               className="mt-6  w-full"
             >
-              {isSubmitting ? 'Logging in' : 'Create account'}
+              {isSubmitting ? 'Signing in' : 'Sign in'}
             </Button>
           </form>
-          <div className="flex items-center pt-2">
+          <div className="flex items-center">
             <p className="pt-4">
-              Dont have an account?{' '}
+              Don’t have an account?{' '}
               <Link to="/register" className="text-primary underline">
                 Create account
               </Link>
