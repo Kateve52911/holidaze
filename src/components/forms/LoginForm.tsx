@@ -14,6 +14,7 @@ import { Link, useNavigate } from '@tanstack/react-router';
 import { CircleAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/auth/useAuth';
+import { toast } from 'sonner';
 
 export default function LoginForm() {
   const {
@@ -36,6 +37,7 @@ export default function LoginForm() {
       setError('root', { message: result.error });
     } else {
       login(result.data);
+      toast.success('Successfully logged in 🎉');
       await navigate({ to: '/profile' });
     }
   };

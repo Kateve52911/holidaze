@@ -7,6 +7,7 @@ import type { QueryClient } from '@tanstack/react-query';
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import { Toaster } from '@/components/ui/sonner';
 
 const RootLayout = () => (
   <>
@@ -17,6 +18,7 @@ const RootLayout = () => (
         <Outlet />
       </div>
       <Footer />
+      <Toaster />
     </div>
     <TanStackRouterDevtools />
   </>

@@ -19,6 +19,7 @@ import { Link, useNavigate } from '@tanstack/react-router';
 import { Checkbox } from '@/components/ui/checkbox';
 import { CircleAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { toast } from 'sonner';
 
 export default function RegisterForm() {
   const {
@@ -38,6 +39,7 @@ export default function RegisterForm() {
     if (!result.success) {
       setError('root', { message: result.error });
     } else {
+      toast.success('Account created successfully 🎉 Sign in to continue.');
       await navigate({ to: '/login' });
     }
   };
