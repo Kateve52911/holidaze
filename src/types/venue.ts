@@ -1,4 +1,6 @@
 import type { Media } from '@/types/media';
+import type { Booking } from '@/types/booking.ts';
+import type { BaseProfile } from '@/types/baseProfile';
 
 export interface Venue {
   id: string;
@@ -25,4 +27,6 @@ export interface Venue {
     lat: number | null;
     lng: number | null;
   };
+  bookings?: Booking[];
+  owner?: BaseProfile;
 }

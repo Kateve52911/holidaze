@@ -1,4 +1,5 @@
 import type { Venue } from '@/types/venue';
+import type { BaseProfile } from '@/types/baseProfile';
 
 export interface Booking {
   id: string;
@@ -8,4 +9,5 @@ export interface Booking {
   created: string;
   updated: string;
   venue?: Venue;
+  customer?: BaseProfile;
 }

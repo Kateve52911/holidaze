@@ -20,6 +20,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { CircleAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
+import { APIError } from '@/services/api/apiError';
 
 export default function RegisterForm() {
   const {
@@ -35,12 +36,18 @@ export default function RegisterForm() {
   const navigate = useNavigate();
 
   const onFormSubmit = async (data: RegisterFormData) => {
-    const result = await registerUser(data);
-    if (!result.success) {
-      setError('root', { message: result.error });
-    } else {
+    try {
+      await registerUser(data);
       toast.success('Account created successfully 🎉 Sign in to continue.');
       await navigate({ to: '/login' });
+    } catch (error) {
+      if (error instanceof APIError) {
+        setError('root', { message: error.message });
+      } else {
+        setError('root', {
+          message: 'Something went wrong. Please try again.',
+        });
+      }
     }
   };
 

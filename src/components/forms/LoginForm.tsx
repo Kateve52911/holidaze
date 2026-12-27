@@ -15,6 +15,7 @@ import { CircleAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/auth/useAuth';
 import { toast } from 'sonner';
+import { APIError } from '@/services/api/apiError.ts';
 
 export default function LoginForm() {
   const {
@@ -32,13 +33,19 @@ export default function LoginForm() {
   const navigate = useNavigate();
 
   const onFormSubmit = async (data: LoginFormData) => {
-    const result = await loginUser(data);
-    if (!result.success) {
-      setError('root', { message: result.error });
-    } else {
-      login(result.data);
+    try {
+      const result = await loginUser(data);
+      login(result);
       toast.success('Successfully logged in 🎉');
       await navigate({ to: '/profile' });
+    } catch (error) {
+      if (error instanceof APIError) {
+        setError('root', { message: error.message });
+      } else {
+        setError('root', {
+          message: 'Something went wrong. Please try again.',
+        });
+      }
     }
   };
 
