@@ -14,9 +14,11 @@ const RootLayout = () => (
     <div className="flex flex-col min-h-screen">
       <HeadContent />
       <Header />
-      <div className="flex-1 pb-10">
-        <Outlet />
-      </div>
+      <main className="flex-1 py-10 px-5 md:px-10 lg:px-20">
+        <div className="max-w-7xl mx-auto w-full">
+          <Outlet />
+        </div>
+      </main>
       <Footer />
       <Toaster />
     </div>

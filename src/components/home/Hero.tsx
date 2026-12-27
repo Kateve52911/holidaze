@@ -1,4 +1,4 @@
-import heroImage from '@/assets/images/hero-hans-_k0Pyd1uMEc.jpg';
+import heroImage from '@/assets/images/hero_hans-bQTVoJHrkO0-unsplash.jpg';
 
 export default function Hero() {
   return (

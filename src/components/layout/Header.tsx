@@ -7,13 +7,13 @@ import MobileMenu from '@/components/layout/MobileMenu.tsx';
 
 export default function Header() {
   return (
-    <header className="p-2 bg-white sticky rounded-lg mt-5 top-5 z-50 mx-10 shadow-card">
-      <div className=" w-full">
+    <header className="sticky mt-5 top-5 z-50 px-5 md:px-10 lg:px-20">
+      <div className=" w-full max-w-7xl mx-auto p-2 bg-white rounded-lg shadow-card">
         <div className="grid grid-cols-[1fr_auto] items-center gap-2">
           <div className=" flex items-center">
             <Link
               to="/"
-              className=" font-serif md:text-5xl text-2xl text-ink p-2"
+              className=" font-heading md:text-5xl text-2xl p-2"
               aria-label="Holidaze, go to homepage"
             >
               <div className="flex items-center px-4 text-primary">
