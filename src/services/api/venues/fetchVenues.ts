@@ -1,9 +1,13 @@
-import { BASE_URL, VENUES } from '@/config/constants';
-import { apiRequest } from '@/services/api/apiRequest';
+import { searchVenues } from '@/services/api/venues/searchVenues';
+import { fetchAllVenues } from '@/services/api/venues/fetchAllVenues';
 import type { ApiResponse } from '@/types/api';
 import type { Venue } from '@/types/venue';
 
-export function fetchVenues(): Promise<ApiResponse<Venue[]>> {
-  const url = `${BASE_URL}${VENUES}?_bookings=true&_owner=true`;
-  return apiRequest<Venue[]>(url, {});
+export function fetchVenues(query: string = ''): Promise<ApiResponse<Venue[]>> {
+  const searchText = query.trim();
+  if (searchText === '') {
+    return fetchAllVenues();
+  }
+
+  return searchVenues(searchText);
 }

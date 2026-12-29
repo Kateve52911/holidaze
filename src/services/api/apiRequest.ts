@@ -5,7 +5,7 @@ import type { ApiErrorResponse, ApiResponse } from '@/types/api';
 /**
  * Sends a request to the Holidaze API and returns the full response.
  *
- * Used by the other API functions (e.g. `register`, `login`, `fetchVenues`)
+ * Used by the other API functions (e.g. `register`, `login`, `fetchAllVenues`)
  * so that headers and error handling are the same for every request.
  *
  * @template T - The type of `data` the request is expected to return.

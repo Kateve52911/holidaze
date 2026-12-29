@@ -1,36 +1,18 @@
-import { fetchVenues } from '@/services/api/venues/fetchVenues';
-//import {useNavigate, useSearch} from "@tanstack/react-router";
-import { useQuery } from '@tanstack/react-query';
 import VenueCard from './VenueCard';
+import type { Venue } from '@/types/venue';
 
-export default function VenueGrid() {
-  const {
-    data: response,
-    isLoading,
-    error,
-  } = useQuery({
-    queryKey: ['venues'],
-    queryFn: fetchVenues,
-  });
+interface VenueGridProps {
+  venues: Venue[];
+}
 
-  //const { filter, page } = useSearch({ from: '/' });
-  // const navigate = useNavigate({ from: '/' });
-
-  if (isLoading) {
-    return 'Loading venues';
-  }
-
-  if (error) {
-    return <p>{error.message}</p>;
-  }
-
-  if (!response) {
-    return <p className="text-center text-2xl">No data available</p>;
+export default function VenueGrid({ venues }: VenueGridProps) {
+  if (venues.length === 0) {
+    return <p className="text-lg">No venues found</p>;
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3  gap-8">
-      {response.data.map((venue) => (
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {venues.map((venue) => (
         <VenueCard key={venue.id} venue={venue} />
       ))}
     </div>
