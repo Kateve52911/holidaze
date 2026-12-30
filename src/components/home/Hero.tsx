@@ -2,7 +2,7 @@ import heroImage from '@/assets/images/hero_hans-bQTVoJHrkO0-unsplash.jpg';
 
 export default function Hero() {
   return (
-    <section className="relative rounded-md overflow-hidden h-78 lg:h-98 mx-10">
+    <section className="relative rounded-md overflow-hidden h-78 lg:h-98">
       <img
         src={heroImage}
         alt=""
