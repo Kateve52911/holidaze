@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { HouseHeart } from 'lucide-react';
 import { fetchVenues } from '@/services/api/venues/fetchVenues';
 import { filterVenues } from '@/utils/venues/filterVenues';
+import { SkeletonVenueCard } from '@/components/venues/SkeletonVenueCard.tsx';
 
 export const Route = createFileRoute('/venues/')({
   component: Venues,
@@ -31,7 +32,14 @@ function Venues() {
   });
 
   if (isLoading) {
-    return 'Loading venues';
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8" role="status">
+        <span className="sr-only">Loading venues…</span>
+        {Array.from({ length: 6 }).map((_, i) => (
+          <SkeletonVenueCard key={i} />
+        ))}
+      </div>
+    );
   }
 
   if (error) {
