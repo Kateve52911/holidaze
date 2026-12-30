@@ -15,7 +15,7 @@ import { toIsoDateString } from '@/utils/date/date.ts';
 export default function HeroSearch() {
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
   const [search, setSearch] = useState('');
-  const [guests, setGuests] = useState(1);
+  const [guests, setGuests] = useState('1');
 
   const navigate = useNavigate();
 
