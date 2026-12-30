@@ -1,11 +1,10 @@
 import { cn } from 'cn';
-import { HugeiconsIcon } from '@hugeicons/react';
-import { Loading03Icon } from '@hugeicons/core-free-icons';
+import type { ComponentProps } from 'react';
+import { LoaderCircle } from 'lucide-react';
 
-function Spinner({ className, ...props }: React.ComponentProps<'svg'>) {
+function Spinner({ className, ...props }: ComponentProps<'svg'>) {
   return (
-    <HugeiconsIcon
-      icon={Loading03Icon}
+    <LoaderCircle
       strokeWidth={2}
       data-slot="spinner"
       role="status"

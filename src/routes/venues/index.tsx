@@ -5,6 +5,7 @@ import { HouseHeart } from 'lucide-react';
 import { fetchVenues } from '@/services/api/venues/fetchVenues';
 import { filterVenues } from '@/utils/venues/filterVenues';
 import { SkeletonVenueCard } from '@/components/venues/SkeletonVenueCard.tsx';
+import ErrorMessage from '@/components/feedback/ErrorMessage';
 
 export const Route = createFileRoute('/venues/')({
   component: Venues,
@@ -43,7 +44,7 @@ function Venues() {
   }
 
   if (error) {
-    return <p>{error.message}</p>;
+    return <ErrorMessage error={error} />;
   }
 
   if (!response) {
