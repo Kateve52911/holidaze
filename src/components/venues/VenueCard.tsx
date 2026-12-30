@@ -8,7 +8,6 @@ import {
 } from '@/components/ui/card';
 import type { Venue } from '@/types/venue';
 import { Link } from '@tanstack/react-router';
-
 import placeholderImage from '@/assets/images/image_placeholder.png';
 import { MapPin, Star, UsersRound } from 'lucide-react';
 

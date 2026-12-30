@@ -3,6 +3,7 @@ import VenueGrid from '@/components/venues/VenueGrid';
 import { useQuery } from '@tanstack/react-query';
 import { HouseHeart } from 'lucide-react';
 import { fetchVenues } from '@/services/api/venues/fetchVenues';
+import { filterVenues } from '@/utils/venues/filterVenues';
 
 export const Route = createFileRoute('/venues/')({
   component: Venues,
@@ -19,7 +20,7 @@ export const Route = createFileRoute('/venues/')({
 });
 
 function Venues() {
-  const { q } = Route.useSearch();
+  const { q, guests, checkIn, checkOut } = Route.useSearch();
   const {
     data: response,
     isLoading,
@@ -41,13 +42,15 @@ function Venues() {
     return <p className="text-center text-2xl">No data available</p>;
   }
 
+  const venues = filterVenues(response.data, guests, checkIn, checkOut);
+
   return (
     <div>
       <div className="flex flex-col items-center gap-x-2 text-primary">
         <HouseHeart size={45} aria-hidden="true" />
         <h1>Slow down and stay awhile</h1>
       </div>
-      <VenueGrid venues={response.data} />
+      <VenueGrid venues={venues} />
     </div>
   );
 }
