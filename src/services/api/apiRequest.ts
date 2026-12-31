@@ -12,7 +12,7 @@ import type { ApiErrorResponse, ApiResponse } from '@/types/api';
  * @param url - The full URL to send the request to.
  * @param options - Optional request options, such as `method` and `body`.
  * Headers are added automatically by `apiFetch`.
- * @returns A promise that resolves to the full API response (`data` and `meta`).
+ * @returns A promise that resolves to the full API response (`data` and `meta`). Returns nothing for 204 responses (for example after a delete)
  * @throws {APIError} If the response is not OK. Uses the API's own error message
  * if there is one, otherwise a message based on the status code.
  * Also thrown if the server can't be reached, for example because of a network error.
@@ -24,6 +24,10 @@ export async function apiRequest<T>(
 ): Promise<ApiResponse<T>> {
   try {
     const response = await apiFetch(url, options);
+    // 204 No Content: there is no body to read
+    if (response.status === 204) {
+      return null as unknown as ApiResponse<T>;
+    }
     const json = await response.json();
 
     if (!response.ok) {
