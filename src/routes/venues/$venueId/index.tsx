@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import ErrorMessage from '@/components/feedback/ErrorMessage';
 import { queryOptions } from '@tanstack/react-query';
+import VenueDetails from '@/components/venues/VenueDetails.tsx';
 
 function venueQuery(venueId: string) {
   return queryOptions({
@@ -50,5 +51,10 @@ function RouteComponent() {
     return <p className="text-center text-2xl">No data available</p>;
   }
 
-  return <div>Hello "/venues/$venueId/"!</div>;
+  console.log(data);
+  return (
+    <section>
+      <VenueDetails venue={data} />
+    </section>
+  );
 }
