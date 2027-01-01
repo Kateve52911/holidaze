@@ -8,6 +8,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { CalendarRange } from 'lucide-react';
+import { formatDate } from '@/utils/date/date';
 
 interface DateRangePickerProps {
   value: DateRange | undefined;
@@ -24,13 +25,6 @@ export default function DateRangePicker({
   id,
   placeholder = 'Add dates',
 }: DateRangePickerProps) {
-  const formatDate = (date: Date) =>
-    date.toLocaleDateString('en-GB', {
-      weekday: 'short',
-      day: 'numeric',
-      month: 'short',
-    });
-
   function getLabel() {
     if (!value?.from) return placeholder;
     if (!value.to) return formatDate(value.from);
