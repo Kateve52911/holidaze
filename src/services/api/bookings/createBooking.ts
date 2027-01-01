@@ -1,7 +1,7 @@
 import { apiRequest } from '@/services/api/apiRequest';
 import { BASE_URL, BOOKINGS } from '@/config/constants';
 import type { Booking } from '@/types/booking';
-import type { CreateBookingRequest } from './bookings.types';
+import type { CreateBookingRequest } from '@/services/api/bookings/bookings.types';
 
 export async function createBooking(
   bookingRequest: CreateBookingRequest,
