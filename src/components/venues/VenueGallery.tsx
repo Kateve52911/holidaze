@@ -45,7 +45,7 @@ export default function VenueGallery({ media, name }: VenueGalleryProps) {
             <div className="rounded-lg aspect-video overflow-hidden">
               <img
                 className="w-full h-full object-cover"
-                src={image.alt || image.url}
+                src={image.url}
                 alt={`${name}, image ${index + 1} of ${media.length}`}
               />
             </div>
