@@ -7,9 +7,16 @@ import { filterVenues } from '@/utils/venues/filterVenues';
 import { SkeletonVenueCard } from '@/components/venues/SkeletonVenueCard.tsx';
 import ErrorMessage from '@/components/feedback/ErrorMessage';
 
+interface VenuePageSearchValues {
+  q?: string;
+  guests?: number;
+  checkIn?: string;
+  checkOut?: string;
+}
+
 export const Route = createFileRoute('/venues/')({
   component: Venues,
-  validateSearch: (searchParams) => {
+  validateSearch: (searchParams): VenuePageSearchValues => {
     return {
       q: searchParams.q ? String(searchParams.q) : undefined,
       guests: searchParams.guests ? Number(searchParams.guests) : undefined,
